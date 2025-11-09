@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de IMC</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #f2f2f2; padding: 40px; }
+    .card { background: white; padding: 20px; width: 350px; margin: auto; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    h2 { color: #333; }
+    input { padding: 10px; margin: 10px; border-radius: 6px; border: 1px solid #ccc; width: 80%; }
+    button { padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    .resultado { margin-top: 20px; font-weight: bold; }
+    img { width: 80px; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Calculadora de IMC</h2>
+    <input type="number" id="peso" placeholder="Peso en kg">
+    <input type="number" id="altura" placeholder="Altura en metros (ej. 1.70)">
+    <button id="calcular">Calcular IMC</button>
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    class CalculadoraIMC {
+      constructor(peso, altura) {
+        this.peso = peso;
+        this.altura = altura;
+      }
+
+      calcularIMC() {
+        return (this.peso / (this.altura ** 2)).toFixed(2);
+      }
+
+      obtenerCategoria(imc) {
+        if (imc < 18.5) return { texto: "Bajo peso", img: "https://cdn-icons-png.flaticon.com/512/3126/3126591.png" };
+        if (imc < 25) return { texto: "Peso normal", img: "https://cdn-icons-png.flaticon.com/512/616/616408.png" };
+        if (imc < 30) return { texto: "Sobrepeso", img: "https://cdn-icons-png.flaticon.com/512/4403/4403162.png" };
+        return { texto: "Obesidad", img: "https://cdn-icons-png.flaticon.com/512/3126/3126599.png" };
+      }
+
+      mostrarResultado() {
+        const imc = this.calcularIMC();
+        const categoria = this.obtenerCategoria(imc);
+        document.getElementById("resultado").innerHTML = `
+          Tu IMC es <b>${imc}</b><br>
+          Categoría: <b>${categoria.texto}</b><br>
+          <img src="${categoria.img}">
+        `;
+      }
+    }
+
+    document.getElementById("calcular").addEventListener("click", () => {
+      const peso = parseFloat(document.getElementById("peso").value);
+      const altura = parseFloat(document.getElementById("altura").value);
+      if (!peso || !altura) return alert("Por favor ingresa ambos valores");
+      const imc = new CalculadoraIMC(peso, altura);
+      imc.mostrarResultado();
+    });
+  </script>
+</body>
+</html>
